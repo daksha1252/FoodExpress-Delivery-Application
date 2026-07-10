@@ -25,6 +25,7 @@ public class LoginServlet extends HttpServlet{
 		
 		HttpSession session = req.getSession();
 		String redirectPage = (String)session.getAttribute("redirectPage");
+		String redirectAfterLogin = (String)session.getAttribute("redirectAfterLogin");
 		
 		UserDAOImp udao = new UserDAOImp();
 		User u = udao.getUserByEmail(email);
@@ -32,11 +33,12 @@ public class LoginServlet extends HttpServlet{
 		if(u!=null && BCrypt.checkpw(password, u.getPassword())) {
 			
 			session.setAttribute("user", u);
-			if(redirectPage != null) {
+			if(redirectAfterLogin != null) {
 				
-				session.removeAttribute("redirectPage");
-				resp.sendRedirect(redirectPage);
+				session.removeAttribute("redirectAfterLogin");
+				resp.sendRedirect(redirectAfterLogin);
 			}
+			
 			else {
 				resp.sendRedirect("callRestaurantServlet");				
 			}

@@ -21,6 +21,7 @@ public class RestaurantDAOImp implements RestaurantDAO {
 	private final String UPDATE_QUERY = "Update restaurant set name = ?, cuisineType = ?, deliveryTime = ?, address = ?, adminUserId = ?, rating = ?, isActive = ?, imagePath = ? where restaurantId = ?";
 	private final String DELETE_QUERY = "Delete from restaurant where restaurantId = ?";
 	private final String SELECT_ALL_USER = "Select * from restaurant";
+	private static final String SEARCH_QUERY = "SELECT * FROM restaurant WHERE name LIKE ? OR cuisineType LIKE ?";
 	
 	@Override
 	public void addRestaurant(Restaurant r) {
@@ -129,6 +130,42 @@ public class RestaurantDAOImp implements RestaurantDAO {
 		}
 		return list;
 		
+	}
+	
+	@Override
+	public List<Restaurant> searchRestaurant(String keyword) {
+
+	    List<Restaurant> restaurants = new ArrayList<>();
+
+	    try {
+
+	        PreparedStatement pstmt = con.prepareStatement(SEARCH_QUERY);
+
+	        pstmt.setString(1, "%" + keyword + "%");
+	        pstmt.setString(2, "%" + keyword + "%");
+
+	        ResultSet res = pstmt.executeQuery();
+
+	        while(res.next()) {
+
+	            Restaurant r = new Restaurant();
+
+	            r.setRestaurantId(res.getInt("restaurantId"));
+	            r.setName(res.getString("name"));
+	            r.setCuisineType(res.getString("cuisineType"));
+	            r.setAddress(res.getString("address"));
+	            r.setRating(res.getDouble("rating"));
+	            r.setDeliveryTime(res.getInt("deliveryTime"));
+	            r.setImagePath(res.getString("imagePath"));
+
+	            restaurants.add(r);
+	        }
+
+	    } catch(Exception e) {
+	        e.printStackTrace();
+	    }
+
+	    return restaurants;
 	}
 
 }

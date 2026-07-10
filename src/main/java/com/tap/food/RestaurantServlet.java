@@ -21,16 +21,27 @@ public class RestaurantServlet extends HttpServlet {
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 		
 		RestaurantDAOImp rdao = new RestaurantDAOImp();
-		List<Restaurant> allRestaurant = rdao.getAllRestaurant();
 		
-//		for(Restaurant r : allRestaurant) {
-//			System.out.println(r);
-//		}
-		req.setAttribute("allRestaurant", allRestaurant);
-		
+		String keyword = req.getParameter("search");
+
+		List<Restaurant> list;
+
+		if(keyword != null && !keyword.trim().isEmpty()) {
+
+		    list = rdao.searchRestaurant(keyword);
+
+		}
+		else {
+
+		    list = rdao.getAllRestaurant();
+
+		}
+
+		req.setAttribute("allRestaurant", list);
+
 		RequestDispatcher rd = req.getRequestDispatcher("restaurant.jsp");
-		rd.forward(req, resp);
-		
+
+		rd.forward(req, resp);		
 		
 	}
 }

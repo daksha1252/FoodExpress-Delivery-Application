@@ -22,14 +22,16 @@ public class ResetPasswordServlet extends HttpServlet {
 		String token = req.getParameter("token");
         String password = req.getParameter("password");
         String confirmPassword = req.getParameter("confirmPassword");
+        req.setAttribute("token", token);
 
         if(!password.equals(confirmPassword)) {
 
             req.setAttribute("error", "Passwords do not match.");
 
-            RequestDispatcher rd = req.getRequestDispatcher("resetPassword.jsp?token="+token);
+            RequestDispatcher rd = req.getRequestDispatcher("resetPassword.jsp");
 
             rd.forward(req, resp);
+            return;
 
         }
         UserDAOImp udao = new UserDAOImp();
@@ -43,6 +45,7 @@ public class ResetPasswordServlet extends HttpServlet {
             RequestDispatcher rd = req.getRequestDispatcher("resetPassword.jsp");
 
             rd.forward(req, resp);
+            return;
 
         }
         
@@ -56,15 +59,18 @@ public class ResetPasswordServlet extends HttpServlet {
             RequestDispatcher rd = req.getRequestDispatcher("login.jsp");
 
             rd.forward(req, resp);
+            return;
 
         }
         else {
 
             req.setAttribute("error", "Unable to reset password.");
+            req.setAttribute("token", token);
 
-            RequestDispatcher rd = req.getRequestDispatcher("resetPassword.jsp?token="+token);
+            RequestDispatcher rd = req.getRequestDispatcher("resetPassword.jsp");
 
             rd.forward(req, resp);
+            return;
         
         }
 

@@ -21,7 +21,7 @@ public class CheckOutServlet extends HttpServlet {
 		User user = (User)session.getAttribute("user");
 		
 		if(user==null) {
-			session.setAttribute("redirectPage", "checkout.jsp");
+			session.setAttribute("redirectAfterLogin", "checkout.jsp");
 			RequestDispatcher rd = req.getRequestDispatcher("login.jsp");
 			rd.forward(req, resp);
 		}

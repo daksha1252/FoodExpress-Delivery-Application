@@ -43,7 +43,7 @@ public class ForgotPasswordServlet extends HttpServlet {
 			
 			EmailUtil.sendMail(email,token);
 
-	        req.setAttribute("msg", "Password reset link sent successfully.");
+	        req.setAttribute("msg", "Password reset link sent successfully. Check your inbox.");
 
 	        RequestDispatcher rd = req.getRequestDispatcher("forgotPassword.jsp");
 	        rd.forward(req,resp);

@@ -5,171 +5,260 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FoodExpress | Login</title>
+<title>Login | CraveDrop</title>
 
 <style>
+/* --- ULTRA-PREMIUM TYPOGRAPHY --- */
+@import
+	url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap')
+	;
+
 * {
 	margin: 0;
 	padding: 0;
 	box-sizing: border-box;
-	font-family: 'Segoe UI', sans-serif;
+	font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont,
+		sans-serif;
 }
 
 body {
-	background: #f5f5f5;
-}
-
-/* NAVBAR */
-nav {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	padding: 18px 70px;
-	background: #fff;
-	position: sticky;
-	top: 0;
-	box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
-}
-
-.logo {
-	font-size: 30px;
-	color: #e23744;
-	font-weight: bold;
-}
-
-.menu {
-	display: flex;
-	gap: 30px;
-}
-
-.menu a {
-	text-decoration: none;
-	color: #444;
-	font-weight: 600;
-	transition: .3s;
-}
-
-.menu a:hover {
-	color: #e23744;
-}
-
-/* LOGIN */
-.container {
+	/* High-end cinematic food background with overlay */
+	background: linear-gradient(135deg, rgba(44, 44, 44, 0.75),
+		rgba(27, 27, 27, 0.85)),
+		url("https://images.unsplash.com/photo-1543353071-10c8ba85a904?auto=format&fit=crop&w=1600&q=80");
+	background-size: cover;
+	background-position: center;
+	background-attachment: fixed;
+	width: 100vw;
+	height: 100vh;
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	min-height: 80vh;
+	overflow: hidden;
+	position: relative;
+	-webkit-font-smoothing: antialiased;
 }
 
-.login-box {
-	width: 420px;
-	background: #fff;
-	padding: 40px;
-	border-radius: 15px;
-	box-shadow: 0 8px 20px rgba(0, 0, 0, .1);
+/* --- DYNAMIC FLOATING AMBIENT GLOW ORBS --- */
+body::before, body::after {
+	content: '';
+	position: absolute;
+	width: 400px;
+	height: 400px;
+	border-radius: 50%;
+	background: linear-gradient(45deg, #FF6B35, #FFB347);
+	filter: blur(120px);
+	opacity: 0.4;
+	z-index: 1;
+	animation: floatAmbient 12s infinite alternate ease-in-out;
 }
 
-.login-box h2 {
+body::before {
+	top: -10%;
+	left: 10%;
+}
+
+body::after {
+	bottom: -10%;
+	right: 10%;
+	animation-delay: -6s;
+}
+
+/* --- THE MASTERPIECE FLOATING GLASS CARD --- */
+.login-container {
+	position: relative;
+	width: 100%;
+	max-width: 460px;
+	background: rgba(255, 255, 255, 0.08);
+	backdrop-filter: blur(35px);
+	-webkit-backdrop-filter: blur(35px);
+	border: 1px solid rgba(255, 255, 255, 0.15);
+	border-radius: 32px;
+	padding: 50px 40px;
+	box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0
+		rgba(255, 255, 255, 0.2);
+	z-index: 10;
 	text-align: center;
-	color: #e23744;
-	margin-bottom: 10px;
+	animation: premiumEntrance 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.login-box p {
-	text-align: center;
-	color: gray;
-	margin-bottom: 30px;
+/* Brand Header Styling inside Card */
+.logo {
+	font-size: 32px;
+	font-weight: 800;
+	color: #ffffff;
+	letter-spacing: -1.5px;
+	margin-bottom: 8px;
 }
 
+.logo span {
+	color: #FF6B35;
+}
+
+.subtitle {
+	font-size: 15px;
+	color: #e2e8f0;
+	opacity: 0.8;
+	margin-bottom: 35px;
+	font-weight: 400;
+}
+
+/* --- EXTREME GLASS INPUT FIELDS --- */
 .input-group {
-	margin-bottom: 22px;
+	margin-bottom: 24px;
+	text-align: left;
 }
 
 .input-group label {
 	display: block;
 	margin-bottom: 8px;
-	color: #444;
+	color: #ffffff;
 	font-weight: 600;
+	font-size: 13px;
+	letter-spacing: 0.3px;
+	text-transform: uppercase;
+	opacity: 0.9;
 }
 
-.input-group input {
+.input-wrapper {
+	position: relative;
 	width: 100%;
-	padding: 13px;
-	border: 1px solid #ddd;
-	border-radius: 8px;
-	outline: none;
+}
+
+.input-wrapper input {
+	width: 100%;
+	padding: 16px 20px;
+	background: rgba(255, 255, 255, 0.07);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: 16px;
 	font-size: 15px;
-	transition: .3s;
+	color: #ffffff;
+	outline: none;
+	transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+	box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
-.input-group input:focus {
-	border-color: #e23744;
+/* Placeholder color formatting for dark ambient themes */
+.input-wrapper input::placeholder {
+	color: rgba(255, 255, 255, 0.4);
 }
 
+/* Hyper-responsive neon glow boundary shift on click focusing */
+.input-wrapper input:focus {
+	background: rgba(255, 255, 255, 0.12);
+	border-color: #FF6B35;
+	box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.25), inset 0 2px 4px
+		rgba(0, 0, 0, 0.02);
+}
+
+/* --- LUXURY HIGH-CONVERTING BUTTON --- */
 button {
 	width: 100%;
-	padding: 14px;
-	background: #e23744;
-	color: white;
+	padding: 16px;
 	border: none;
-	border-radius: 8px;
-	font-size: 17px;
+	border-radius: 30px;
+	background: linear-gradient(90deg, #FF6B35, #FFB347);
+	color: white;
+	font-size: 16px;
 	cursor: pointer;
-	transition: .3s;
+	font-weight: 700;
+	box-shadow: 0 8px 25px rgba(255, 107, 53, 0.35);
+	transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+	margin-top: 15px;
+	letter-spacing: 0.5px;
 }
 
 button:hover {
-	background: #c81d33;
+	transform: translateY(-2px);
+	box-shadow: 0 12px 30px rgba(255, 107, 53, 0.5);
+	filter: brightness(1.05);
 }
 
+button:active {
+	transform: translateY(0);
+}
+
+/* --- BOTTOM LINKS --- */
 .links {
 	display: flex;
 	justify-content: space-between;
-	margin-top: 20px;
+	margin-top: 30px;
+	font-size: 14px;
 }
 
 .links a {
 	text-decoration: none;
-	color: #e23744;
+	color: #ffffff;
+	font-weight: 600;
+	opacity: 0.75;
+	transition: all 0.2s;
+}
+
+.links a:hover {
+	opacity: 1;
+	color: #FFB347;
+}
+
+/* --- APP STATUS SYSTEM ALERTS --- */
+.error-message {
+	background: rgba(231, 76, 60, 0.2);
+	color: #fff;
+	border: 1px solid rgba(231, 76, 60, 0.3);
+	backdrop-filter: blur(10px);
+	padding: 14px;
+	border-radius: 14px;
+	margin-bottom: 25px;
+	font-size: 14px;
 	font-weight: 600;
 }
 
-/* FOOTER */
-footer {
-	background: #222;
-	color: white;
-	text-align: center;
-	padding: 20px;
-}
-.error-message{
-    background:#ffe6e6;
-    color:#d32f2f;
-    border:1px solid #ffb3b3;
-    padding:12px;
-    border-radius:8px;
-    margin-bottom:20px;
-    text-align:center;
-    font-size:15px;
-    font-weight:600;
-}
 .success {
-	color: green;
-	text-align: center;
-	margin-bottom: 20px;
+	background: rgba(46, 204, 113, 0.2);
+	color: #fff;
+	border: 1px solid rgba(46, 204, 113, 0.3);
+	backdrop-filter: blur(10px);
+	padding: 14px;
+	border-radius: 14px;
+	margin-bottom: 25px;
+	font-size: 14px;
+	font-weight: 600;
 }
 
-@media ( max-width :600px) {
-	nav {
-		flex-direction: column;
-		gap: 15px;
+/* --- SYSTEM PERFORMANCE KEYFRAMES --- */
+@
+keyframes premiumEntrance {from { opacity:0;
+	transform: scale(0.96) translateY(20px);
+}
+
+to {
+	opacity: 1;
+	transform: scale(1) translateY(0);
+}
+
+}
+@
+keyframes floatAmbient {from { transform:translate(0, 0)scale(1);
+	
+}
+
+to {
+	transform: translate(40px, 30px) scale(1.15);
+}
+
+}
+
+/* --- MOBILES GRID ADAPTATION --- */
+@media ( max-width : 500px) {
+	body {
+		padding: 20px;
 	}
-	.login-box {
-		width: 90%;
+	.login-container {
+		padding: 40px 24px;
 	}
 	.links {
 		flex-direction: column;
-		gap: 10px;
-		text-align: center;
+		gap: 15px;
+		align-items: center;
 	}
 }
 </style>
@@ -177,83 +266,63 @@ footer {
 </head>
 <body>
 
-	<nav>
+	<!-- MASTER FLOATING PANEL CONTAINER -->
+	<div class="login-container">
 
-		<div class="logo">FoodExpress</div>
-
-		<div class="menu">
-			<a href="#">Home</a> <a href="callRestaurantServlet">Restaurants</a>
-			<a href="#">Offers</a> <a href="registration.html">Register</a>
+		<div class="logo">
+			Crave<span>Drop</span>
 		</div>
+		<p class="subtitle">Good Food. Good Mood. Delivered in a snap.</p>
 
-	</nav>
+		<%
+		String error = (String) request.getAttribute("loginError");
+		if (error != null) {
+		%>
+		<div class="error-message">
+			😕
+			<%=error%>
+		</div>
+		<%
+		}
+		String success = (String) request.getAttribute("success");
+		if (success != null) {
+		%>
+		<div class="success">
+			🎉
+			<%=success%></div>
+		<%
+		}
+		%>
 
-	<div class="container">
+		<!-- INTACT FORM ACTIONS DESCRIPTORS -->
+		<form action="callLoginServlet" method="post">
 
-		<div class="login-box">
-
-			<h2>Welcome Back</h2>
-
-			<p>Login to continue ordering delicious food.</p>
-
-			<%
-			String error = (String) request.getAttribute("loginError");
-			if (error != null) {
-			%>
-
-			<div class="error-message">
-				<%=error%>
+			<div class="input-group">
+				<label>Email Address</label>
+				<div class="input-wrapper">
+					<input type="email" name="email" placeholder="name@example.com"
+						required>
+				</div>
 			</div>
 
-			<%
-			}
-			String success = (String)request.getAttribute("success");
-			if (success != null) {
-				%>
-
-				<div class="success"><%=success%></div>
-
-				<%
-				}
-				%>
-			
-			
-			
-
-			<form action="callLoginServlet" method="post">
-
-				<div class="input-group">
-					<label>Email Address</label> <input type="email" name="email"
-						placeholder="Enter your email" required>
+			<div class="input-group">
+				<label>Password</label>
+				<div class="input-wrapper">
+					<input type="password" name="password" placeholder="••••••••"
+						required>
 				</div>
-
-				<div class="input-group">
-					<label>Password</label> <input type="password" name="password"
-						placeholder="Enter your password" required>
-				</div>
-
-				<button type="submit">Login</button>
-
-			</form>
-
-			<div class="links">
-				<a href="forgotPassword.jsp">Forgot Password?</a> <a href="registration.html">Create
-					Account</a>
 			</div>
 
+			<button type="submit">Sign In to CraveDrop</button>
+
+		</form>
+
+		<div class="links">
+			<a href="forgotPassword.jsp">Forgot Password?</a> <a
+				href="registration.jsp">Create Account →</a>
 		</div>
 
 	</div>
-
-	<footer>
-
-		<h3>FoodExpress</h3>
-		<br>
-		<p>Delicious food delivered to your doorstep.</p>
-		<br>
-		<p>© 2026 FoodExpress. All Rights Reserved.</p>
-
-	</footer>
 
 </body>
 </html>

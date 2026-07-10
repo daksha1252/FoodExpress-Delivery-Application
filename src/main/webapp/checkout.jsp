@@ -4,179 +4,275 @@
 <%@ page import="com.tap.Model.Cart,com.tap.Model.CartItem"%>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Checkout | FoodExpress</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | CraveDrop</title>
 
 <style>
+/* --- PREMIUM TYPOGRAPHY LINK --- */
+@import
+	url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap')
+	;
+
 * {
 	margin: 0;
 	padding: 0;
 	box-sizing: border-box;
-	font-family: 'Segoe UI', sans-serif;
+	font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont,
+		sans-serif;
 }
 
 body {
-	background: #f5f5f5;
+	background: #FFF9F5; /* Warm food backdrop */
+	color: #2C2C2C;
+	overflow-x: hidden;
+	-webkit-font-smoothing: antialiased;
 }
 
-/* Navbar */
+/* --- APPLE-STYLE NAVIGATION --- */
 nav {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	padding: 18px 70px;
-	background: white;
-	box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
+	display: block;
+	width: 100%;
+	padding: 20px 8%;
+	background: rgba(255, 249, 245, 0.85);
+	backdrop-filter: blur(20px);
+	-webkit-backdrop-filter: blur(20px);
+	position: sticky;
+	top: 0;
+	z-index: 1000;
+	border-bottom: 1px solid rgba(44, 44, 44, 0.05);
+	box-shadow: 0 4px 30px rgba(255, 107, 53, 0.02);
 }
 
 .logo {
-	font-size: 30px;
-	font-weight: bold;
-	color: #e23744;
+	float: left;
+	font-size: 26px;
+	color: #FF6B35; /* CraveDrop Orange */
+	font-weight: 800;
+	letter-spacing: -1px;
+	margin-top: 2px;
 }
 
 .menu {
-	display: flex;
-	gap: 30px;
+	float: right;
+	margin-top: 4px;
 }
 
-.menu a {
+.menu>a {
+	display: inline-block;
 	text-decoration: none;
-	color: #444;
+	color: #2C2C2C;
 	font-weight: 600;
+	font-size: 15px;
+	margin-left: 35px;
+	padding: 6px 14px;
+	border-radius: 20px;
+	transition: all 0.25s ease;
 }
 
-.menu a:hover {
-	color: #e23744;
+.menu>a:hover {
+	color: #FF6B35;
+	background: rgba(255, 107, 53, 0.08);
 }
 
-/* Container */
+/* Clearfix for grid structure safety adjustments */
+nav::after, .container::after, .item::after, .row::after, .grand-total::after,
+	footer::after {
+	content: "";
+	clear: both;
+	display: table;
+}
+
+/* --- TWO COLUMN LAYOUT CONTROLLERS --- */
 .container {
-	width: 85%;
-	margin: 40px auto;
+	width: 86%;
+	max-width: 1100px;
+	margin: 50px auto 80px auto;
 	display: grid;
-	grid-template-columns: 55% 40%;
-	gap: 40px;
+	grid-template-columns: 48% 48%;
+	gap: 4%;
 }
 
-/* Order Summary */
+/* --- ORDER SUMMARY BREAKDOWN CARD --- */
 .summary {
-	background: white;
-	padding: 25px;
-	border-radius: 15px;
-	box-shadow: 0 5px 15px rgba(0, 0, 0, .08);
+	background: #ffffff;
+	padding: 30px;
+	border-radius: 24px;
+	box-shadow: 0 4px 20px rgba(44, 44, 44, 0.02);
+	border: 1px solid rgba(44, 44, 44, 0.04);
 }
 
-.summary h2 {
-	margin-bottom: 20px;
-	color: #333;
+.summary h2, .checkout h2 {
+	margin-bottom: 24px;
+	color: #2C2C2C;
+	font-size: 22px;
+	font-weight: 800;
+	letter-spacing: -0.5px;
 }
 
 .item {
-	display: flex;
-	justify-content: space-between;
+	display: block;
+	width: 100%;
 	padding: 18px 0;
-	border-bottom: 1px solid #ddd;
+	border-bottom: 1px solid rgba(44, 44, 44, 0.05);
 }
 
 .item-name {
-	font-weight: bold;
-	font-size: 18px;
-	color: #333;
-}
-
-.item-details {
-	color: #666;
-	margin-top: 6px;
+	font-weight: 700;
+	font-size: 16px;
+	color: #2C2C2C;
+	float: left;
+	max-width: 70%;
 }
 
 .item-price {
-	font-weight: bold;
-	color: #e23744;
+	float: right;
+	font-weight: 700;
+	color: #2C2C2C;
+	font-size: 16px;
+}
+
+.item-details {
+	color: #7f8c8d;
+	font-size: 13px;
+	margin-top: 4px;
+	clear: both;
+}
+
+.row {
+	display: block;
+	margin: 14px 0;
+	font-size: 14px;
+	color: #7f8c8d;
+	font-weight: 500;
+}
+
+.row span:first-child {
+	float: left;
+}
+
+.row span:last-child {
+	float: right;
+	color: #2C2C2C;
+	font-weight: 600;
+}
+
+.grand-total {
+	display: block;
+	margin-top: 20px;
+	padding-top: 10px;
+}
+
+.grand-total span:first-child {
+	float: left;
 	font-size: 18px;
+	font-weight: 800;
+	color: #2C2C2C;
 }
 
-.row{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin:12px 0;
-    font-size:17px;
-    color:#555;
+.grand-total span:last-child {
+	float: right;
+	font-size: 24px;
+	font-weight: 800;
+	color: #FF6B35;
 }
 
-.grand-total{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-top:20px;
-    font-size:24px;
-    font-weight:bold;
-    color:#e23744;
-}
-
-/* Form */
+/* --- DELIVERY DETAILS INPUT FORM CARD --- */
 .checkout {
-	background: white;
-	padding: 25px;
-	border-radius: 15px;
-	box-shadow: 0 5px 15px rgba(0, 0, 0, .08);
-}
-
-.checkout h2 {
-	margin-bottom: 25px;
-	color: #333;
+	background: #ffffff;
+	padding: 30px;
+	border-radius: 24px;
+	box-shadow: 0 4px 20px rgba(44, 44, 44, 0.02);
+	border: 1px solid rgba(44, 44, 44, 0.04);
 }
 
 .input-group {
-	margin-bottom: 20px;
+	margin-bottom: 22px;
 }
 
 .input-group label {
 	display: block;
 	margin-bottom: 8px;
 	font-weight: 600;
+	font-size: 14px;
+	color: #2C2C2C;
 }
 
 .input-group input, .input-group textarea, .input-group select {
 	width: 100%;
-	padding: 13px;
-	border: 1px solid #ccc;
-	border-radius: 8px;
-	font-size: 15px;
+	padding: 14px 16px;
+	border: 1px solid rgba(44, 44, 44, 0.08);
+	background: #ffffff;
+	border-radius: 12px;
+	font-size: 14px;
+	color: #2C2C2C;
 	outline: none;
+	transition: all 0.25s ease;
+}
+
+.input-group input:focus, .input-group textarea:focus, .input-group select:focus
+	{
+	border-color: #FF6B35;
+	box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.12);
 }
 
 textarea {
 	resize: none;
-	height: 90px;
+	height: 95px;
 }
 
+/* SPOTIFY-STYLE TRANSACTION ACTION BUTTON */
 button {
 	width: 100%;
-	padding: 15px;
+	padding: 16px;
 	border: none;
-	border-radius: 8px;
-	background: #e23744;
+	border-radius: 30px;
+	background: #FF6B35;
 	color: white;
-	font-size: 17px;
+	font-size: 16px;
 	cursor: pointer;
-	font-weight: bold;
-	transition: .3s;
+	font-weight: 700;
+	box-shadow: 0 6px 20px rgba(255, 107, 53, 0.25);
+	transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 button:hover {
-	background: #c91d2d;
+	background: #e65a2b;
+	transform: translateY(-2px);
+	box-shadow: 0 8px 25px rgba(255, 107, 53, 0.35);
 }
 
+/* --- FOOTER --- */
 footer {
-	margin-top: 40px;
-	background: #222;
-	color: white;
+	background: #2C2C2C;
+	color: #FFF9F5;
 	text-align: center;
-	padding: 30px;
+	padding: 50px 20px;
+	margin-top: 100px;
+	border-top: 4px solid #FF6B35;
+}
+
+footer h3 {
+	font-size: 24px;
+	font-weight: 800;
+	margin-bottom: 6px;
+	letter-spacing: -0.5px;
+}
+
+footer p {
+	font-size: 14px;
+	opacity: 0.7;
+}
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+@media ( max-width : 850px) {
+	.container {
+		grid-template-columns: 100%;
+		gap: 30px;
+		width: 90%;
+	}
 }
 </style>
 
@@ -184,14 +280,11 @@ footer {
 <body>
 
 	<nav>
-
-		<div class="logo">FoodExpress</div>
-
+		<div class="logo">CraveDrop</div>
 		<div class="menu">
 			<a href="callRestaurantServlet">Home</a> <a href="cart.jsp">Cart</a>
-			<a href="#">Profile</a>
+			<a href="#">👤 Profile</a>
 		</div>
-
 	</nav>
 
 	<%
@@ -200,11 +293,8 @@ footer {
 
 	<div class="container">
 
-		<!-- LEFT SIDE -->
-
 		<%
 		double itemTotal = cart.getTotalPrice();
-
 		double gst = itemTotal * 0.05; // 5% GST
 		double deliveryFee = 40;
 		double platformFee = 8;
@@ -212,46 +302,32 @@ footer {
 		%>
 
 		<div class="summary">
-
 			<h2>Order Summary</h2>
 
 			<%
 			if (cart != null && !(cart.getItems().isEmpty())) {
 				for (CartItem item : cart.getItems().values()) {
 			%>
-
 			<div class="item">
-
 				<div>
-
 					<div class="item-name">
 						<%=item.getName()%>
 					</div>
-
+					<div class="item-price">
+						₹<%=item.getTotalPrice()%>
+					</div>
 					<div class="item-details">
-						Qty :
+						Qty:
 						<%=item.getQuantity()%>
+						&nbsp;•&nbsp; Base: ₹<%=item.getPrice()%>
 					</div>
-
-					<div class="item-details">
-						Price : ₹<%=item.getPrice()%>
-					</div>
-
 				</div>
-
-				<div class="item-price">
-					₹<%=item.getTotalPrice()%>
-				</div>
-
 			</div>
-
 			<%
 			}
 			%>
 
-			<hr style="margin: 20px 0; border: 1px solid #eee;">
-
-			<div class="row">
+			<div class="row" style="margin-top: 25px;">
 				<span>Item Total</span> <span>₹<%=String.format("%.2f", itemTotal)%></span>
 			</div>
 
@@ -260,100 +336,68 @@ footer {
 			</div>
 
 			<div class="row">
-				<span>Delivery Fee</span> <span>₹<%=deliveryFee%></span>
+				<span>Delivery Partner Fee</span> <span>₹<%=String.format("%.2f", deliveryFee)%></span>
 			</div>
 
 			<div class="row">
-				<span>Platform Fee</span> <span>₹<%=platformFee%></span>
+				<span>Platform Fee</span> <span>₹<%=String.format("%.2f", platformFee)%></span>
 			</div>
 
-			<hr style="margin: 20px 0; border: 1px solid #ddd;">
+			<hr
+				style="margin: 20px 0; border: none; border-top: 1px dashed rgba(44, 44, 44, 0.1);">
 
 			<div class="grand-total">
-
 				<span>Grand Total</span> <span>₹<%=String.format("%.2f", grandTotal)%></span>
-
 			</div>
-
 			<%
-			} 
-			session.setAttribute("grandTotal",grandTotal);
+			}
+			session.setAttribute("grandTotal", grandTotal);
 			%>
-
 		</div>
 
-		<!-- RIGHT SIDE -->
-
 		<div class="checkout">
-
 			<h2>Delivery Details</h2>
 
 			<form action="callOrderServlet" method="post">
-
 				<div class="input-group">
-
 					<label>Full Name</label> <input type="text" name="customerName"
-						required>
-
+						placeholder="Enter your full name" required>
 				</div>
 
 				<div class="input-group">
-
 					<label>Phone Number</label> <input type="tel" name="phone"
-						maxlength="10" required>
-
+						placeholder="Enter 10-digit mobile number" maxlength="10" required>
 				</div>
 
 				<div class="input-group">
-
 					<label>Delivery Address</label>
-
-					<textarea name="address" required></textarea>
-
+					<textarea name="address"
+						placeholder="Flat house number, building, street, area..."
+						required></textarea>
 				</div>
 
 				<div class="input-group">
-
 					<label>Payment Mode</label> <select name="paymentMode" required>
-
 						<option value="">Select Payment Mode</option>
-
 						<option>Cash On Delivery</option>
-
-						<option>Phone pay</option>
-						
-						<option>Gpay</option>
-						
+						<option>UPI (Google Pay / PhonePe)</option>
 						<option>Credit Card</option>
-
 						<option>Debit Card</option>
-
 						<option>Net Banking</option>
-
 					</select>
-
 				</div>
 
-				<button type="submit" >Place Order</button>
-
+				<button type="submit">Place Order</button>
 			</form>
-
 		</div>
 
 	</div>
 
 	<footer>
-
-		<h3>FoodExpress</h3>
-
-		<br>
-
-		<p>Delicious food delivered to your doorstep.</p>
-
-		<br>
-
-		<p>© 2026 FoodExpress. All Rights Reserved.</p>
-
+		<h3>CraveDrop</h3>
+		<p>Good Food. Good Mood. Delivered in a snap.</p>
+		<p style="margin-top: 15px;">© 2026 CraveDrop. All Rights
+			Reserved.</p>
 	</footer>
 
 </body>

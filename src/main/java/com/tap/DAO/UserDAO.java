@@ -13,5 +13,6 @@ public interface UserDAO {
 	void updateResetToken(String email, String token);
 	User getUserByToken(String token);
 	int updatePassword(String token, String password);
+	int updatePasswordByChanging(String password, int userId);
 	List<User> getAllUser();
 }

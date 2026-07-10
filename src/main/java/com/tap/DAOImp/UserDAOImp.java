@@ -30,6 +30,7 @@ public class UserDAOImp implements UserDAO{
 	private static final String UPDATE_USER_TOKEN = "UPDATE user SET resetToken = ? WHERE email = ?";
 	private static final String SELECT_TOKEN_QUERY = "SELECT * FROM user WHERE resetToken = ?";
 	private static final String UPDATE_PASSWORD_QUERY = "UPDATE user SET password=?, resetToken=NULL WHERE resetToken=?";
+	private static final String UPDATE_PASSWORD_BYCHANGING = "UPDATE user SET password=? WHERE userId = ? ";
 	
 	Connection con = DBConnection.getConnection();
 	@Override
@@ -226,5 +227,20 @@ public class UserDAOImp implements UserDAO{
 	    }
 
 	    return i;
+	}
+
+	@Override
+	public int updatePasswordByChanging(String password, int userId) {
+		int i=0;
+		try {
+			PreparedStatement pstmt = con.prepareStatement(UPDATE_PASSWORD_BYCHANGING);
+			pstmt.setString(1, password);
+			pstmt.setInt(2, userId);
+			i = pstmt.executeUpdate();
+			
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return i;
 	}
 }

@@ -9,4 +9,5 @@ public interface RestaurantDAO {
 	void updateRestaurant(Restaurant r);
 	void deleteRestaurant(int restaurantId);
 	List<Restaurant> getAllRestaurant();
+	List<Restaurant> searchRestaurant(String keyword);
 }

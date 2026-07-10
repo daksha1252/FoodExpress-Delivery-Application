@@ -56,8 +56,8 @@ public class User {
 		return password;
 	}
 
-	public String setPassword() {
-		return password;
+	public void setPassword(String password) {
+		this.password = password;
 	}
 
 	public String getEmailId() {
